@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Admin Dashboard 📊</h1>
+            <a href="/" class="bg-blue-500 text-white px-4 py-2 rounded shadow hover:bg-blue-600">+ New Complaint</a>
+        </div>
+
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-800 text-white">
+                        <th class="py-3 px-4">ID</th>
+                        <th class="py-3 px-4">Name</th>
+                        <th class="py-3 px-4">Location</th>
+                        <th class="py-3 px-4">Issue Description</th>
+                        <th class="py-3 px-4">Auto-Assigned Category 🤖</th>
+                        <th class="py-3 px-4">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Jinja2 Loop to fetch Python Data -->
+                    {% for comp in complaints %}
+                    <tr class="border-b hover:bg-gray-100">
+                        <td class="py-3 px-4">#{{ comp[0] }}</td>
+                        <td class="py-3 px-4 font-semibold">{{ comp[1] }}</td>
+                        <td class="py-3 px-4">{{ comp[2] }}</td>
+                        <td class="py-3 px-4 text-gray-600">{{ comp[3] }}</td>
+                        <td class="py-3 px-4">
+                            <span class="bg-purple-100 text-purple-800 text-xs font-bold px-2 py-1 rounded">
+                                {{ comp[4] }}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <span class="bg-red-100 text-red-800 text-xs font-bold px-2 py-1 rounded">
+                                {{ comp[5] }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
